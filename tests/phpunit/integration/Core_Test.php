@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Integration tests for the PPPP_Module_Core class.
  *
@@ -20,11 +19,17 @@ use ReflectionProperty;
  */
 class Core_Test extends \WP_UnitTestCase {
 
+	/**
+	 * Sets the default number of posts per page.
+	 */
 	public function set_up() {
 		parent::set_up();
 		update_option( 'posts_per_page', 10 );
 	}
 
+	/**
+	 * Clears the post types and taxonomies cached by PPPP_Util.
+	 */
 	public function tear_down() {
 		// PPPP_Util caches the registered post types and taxonomies.
 		foreach ( array( 'post_types', 'taxonomies' ) as $name ) {
@@ -49,6 +54,9 @@ class Core_Test extends \WP_UnitTestCase {
 		return count( $GLOBALS['wp_query']->posts );
 	}
 
+	/**
+	 * A post type archive shows the number of posts set for the post type.
+	 */
 	public function test_post_type_archive() {
 		register_post_type(
 			'pppp_book',
@@ -63,6 +71,9 @@ class Core_Test extends \WP_UnitTestCase {
 		$this->assertSame( 2, $this->count_posts_at( get_post_type_archive_link( 'pppp_book' ) ) );
 	}
 
+	/**
+	 * A custom taxonomy archive shows the number of posts set for the taxonomy.
+	 */
 	public function test_custom_taxonomy_archive() {
 		register_taxonomy( 'pppp_genre', 'post', array( 'public' => true ) );
 		update_option( 'posts_per_page_of_tax_pppp_genre', 3 );
@@ -74,6 +85,9 @@ class Core_Test extends \WP_UnitTestCase {
 		$this->assertSame( 3, $this->count_posts_at( get_term_link( $term_id, 'pppp_genre' ) ) );
 	}
 
+	/**
+	 * A category archive shows the number of posts set for categories.
+	 */
 	public function test_category_archive() {
 		update_option( 'posts_per_page_of_tax_category', 4 );
 		$term_id = self::factory()->category->create();
@@ -82,6 +96,9 @@ class Core_Test extends \WP_UnitTestCase {
 		$this->assertSame( 4, $this->count_posts_at( get_category_link( $term_id ) ) );
 	}
 
+	/**
+	 * A tag archive shows the number of posts set for tags.
+	 */
 	public function test_tag_archive() {
 		update_option( 'posts_per_page_of_tax_post_tag', 5 );
 		$term_id = self::factory()->tag->create();
@@ -92,6 +109,9 @@ class Core_Test extends \WP_UnitTestCase {
 		$this->assertSame( 5, $this->count_posts_at( get_tag_link( $term_id ) ) );
 	}
 
+	/**
+	 * An archive without its own setting shows the default number of posts per page.
+	 */
 	public function test_archive_without_setting_uses_default() {
 		update_option( 'posts_per_page', 6 );
 		$term_id = self::factory()->category->create();
@@ -100,6 +120,9 @@ class Core_Test extends \WP_UnitTestCase {
 		$this->assertSame( 6, $this->count_posts_at( get_category_link( $term_id ) ) );
 	}
 
+	/**
+	 * The home page keeps the default number of posts per page.
+	 */
 	public function test_home_is_not_affected() {
 		update_option( 'posts_per_page_of_tax_category', 4 );
 		self::factory()->post->create_many( 10 );
