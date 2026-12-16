@@ -13,4 +13,7 @@ Thumbs.db
 *.zip
 
 # Local wp-env overrides
-.wp-env.override.json
+.wp-env*.override.json
+
+# wp-env debug log
+/tests/_output/

@@ -1,5 +1,7 @@
 /.git
 /.github
+/.husky
+/.vscode
 /.wordpress-org
 /node_modules
 /tests
@@ -11,6 +13,10 @@
 .node-version
 .phpunit.result.cache
 .wp-env.json
+.wp-env.test.json
+.prettierrc.js
+.prettierignore
+.gitattributes
 composer.json
 composer.lock
 package.json

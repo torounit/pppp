@@ -4,6 +4,11 @@
 	"description": "Posts per page for custom post types and taxonomies.",
 	"author": "Toro_Unit",
 	"license": "GPL-2.0-or-later",
+	"keywords": [
+		"wordpress",
+		"posts per page",
+		"archive"
+	],
 	"homepage": "https://github.com/torounit/pppp",
 	"repository": {
 		"type": "git",
@@ -12,14 +17,34 @@
 	"bugs": "https://github.com/torounit/pppp/issues",
 	"packageManager": "pnpm@12.29.0",
 	"devDependencies": {
-		"@wordpress/env": "^12.0.0"
+		"@wordpress/env": "^12.0.0",
+		"@wordpress/prettier-config": "^5.0.0",
+		"@wordpress/scripts": "^37.0.0",
+		"husky": "^9.1.7",
+		"lint-staged": "^17.6.0",
+		"npm-run-all": "^4.1.5",
+		"prettier": "npm:wp-prettier@^3.9.6"
 	},
 	"scripts": {
+		"format": "wp-scripts format",
+		"lint:pkg-json": "wp-scripts lint-pkg-json",
+		"lint:md": "wp-scripts lint-md-docs",
+		"packages-update": "wp-scripts packages-update",
+		"plugin-zip": "wp-scripts plugin-zip",
 		"wp-env": "wp-env",
-		"test:php": "pnpm run test:php:setup && pnpm run test:php:base",
-		"test:php:setup": "wp-env start",
-		"test:php:base": "wp-env run --env-cwd='wp-content/plugins/pppp' wordpress vendor/bin/phpunit",
-		"test:php:multisite": "wp-env run --env-cwd='wp-content/plugins/pppp' wordpress env WP_MULTISITE=1 vendor/bin/phpunit"
+		"test:php": "npm-run-all test:php:setup test:php:base test:php:multisite",
+		"test:php:setup": "wp-env --config=.wp-env.test.json start",
+		"test:php:base": "wp-env --config=.wp-env.test.json run --env-cwd='wp-content/plugins/pppp' wordpress vendor/bin/phpunit -c phpunit.xml.dist",
+		"test:php:multisite": "wp-env --config=.wp-env.test.json run --env-cwd='wp-content/plugins/pppp' wordpress env WP_MULTISITE=1 vendor/bin/phpunit -c phpunit.xml.dist",
+		"prepare": "husky"
 	},
-	"private": true
+	"private": true,
+	"lint-staged": {
+		"*.php": [
+			"sh -c 'vendor/bin/phpcbf \"$@\" || true' --",
+			"vendor/bin/phpcs"
+		],
+		"*.{json,yaml,yml}": "wp-scripts format",
+		"package.json": "wp-scripts lint-pkg-json"
+	}
 }

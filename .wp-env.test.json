@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"testsEnvironment": false,
+	"plugins": [ "." ],
+	"autoPort": true,
+	"port": 8889,
+	"config": {
+		"WP_DEBUG": true
+	},
+	"mappings": {
+		"/wp-content/plugins/pppp": "."
+	},
+	"phpVersion": "8.4",
+	"lifecycleScripts": {
+		"afterStart": "wp-env --config=.wp-env.test.json run cli wp rewrite structure /%postname%/ --hard"
+	}
+}

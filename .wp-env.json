@@ -1,9 +1,16 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
-	"plugins": [ "." ],
-	"testsEnvironment": false,
 	"autoPort": true,
+	"testsEnvironment": false,
+	"plugins": [ "." ],
 	"config": {
-		"WP_DEBUG": true
+		"WP_DEVELOPMENT_MODE": "plugin",
+		"WP_ENVIRONMENT_TYPE": "development",
+		"WP_DEBUG": true,
+		"WP_DEBUG_LOG": "/var/www/html/wp-content/plugins/pppp/tests/_output/debug.log"
+	},
+	"phpVersion": "8.4",
+	"lifecycleScripts": {
+		"afterStart": "wp-env run cli wp rewrite structure /%postname%/ --hard"
 	}
 }

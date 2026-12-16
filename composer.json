@@ -20,6 +20,11 @@
 		"yoast/phpunit-polyfills": "^4.0",
 		"wp-phpunit/wp-phpunit": "^7.1"
 	},
+	"autoload-dev": {
+		"psr-4": {
+			"PPPP\\Tests\\Integration\\": "tests/phpunit/integration/"
+		}
+	},
 	"config": {
 		"platform": {
 			"php": "7.4"

@@ -2,17 +2,28 @@
 
 ## Commands
 
+### PHP
+
 ```bash
-composer install          # Install PHP dependencies
+composer install          # Install dependencies
 composer lint             # Run PHPCS (uses phpcs.xml.dist)
 composer lint:fix         # Auto-fix with PHPCBF
-pnpm install              # Install @wordpress/env
-pnpm run test:php         # Run PHPUnit tests on wp-env (needs Docker)
+pnpm run test:php         # Run PHPUnit tests on wp-env (single site, then multisite)
 ```
 
 Run `composer install` before `pnpm run test:php`: PHPUnit runs from `vendor/` inside the wp-env container.
 
 To test another WordPress or PHP version, set `WP_ENV_CORE` (e.g. `WordPress/WordPress#6.8-branch`) and `WP_ENV_PHP_VERSION` before `pnpm run test:php:setup`.
+
+### JavaScript tooling
+
+The plugin has no JavaScript; Node is only used for wp-env and formatting.
+
+```bash
+pnpm install              # Install dependencies
+pnpm run format           # Format JSON/YAML files
+pnpm run lint:pkg-json    # Lint package.json
+```
 
 ## Releasing
 

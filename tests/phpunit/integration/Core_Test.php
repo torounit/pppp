@@ -1,14 +1,24 @@
 <?php
-/**
- * Tests for PPPP_Module_Core.
- *
- * @package PPPP
- */
 
 /**
- * @covers PPPP_Module_Core
+ * Integration tests for the PPPP_Module_Core class.
+ *
+ * @package PPPP\Tests
  */
-class CoreTest extends WP_UnitTestCase {
+
+declare(strict_types=1);
+
+namespace PPPP\Tests\Integration;
+
+use PPPP_Util;
+use ReflectionProperty;
+
+/**
+ * Class Core_Test
+ *
+ * @covers \PPPP_Module_Core
+ */
+class Core_Test extends \WP_UnitTestCase {
 
 	public function set_up() {
 		parent::set_up();

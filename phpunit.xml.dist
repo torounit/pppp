@@ -8,8 +8,15 @@
 	convertDeprecationsToExceptions="true"
 >
 	<testsuites>
-		<testsuite name="default">
-			<directory suffix="Test.php">tests/phpunit</directory>
+		<testsuite name="integration">
+			<directory suffix="Test.php">tests/phpunit/integration</directory>
 		</testsuite>
 	</testsuites>
+
+	<coverage>
+		<include>
+			<directory suffix=".php">PPPP</directory>
+			<file>pppp.php</file>
+		</include>
+	</coverage>
 </phpunit>
