@@ -36,12 +36,12 @@ Version bumps go through a pull request from a `release/<version>` branch, which
    * Change description 2
    ```
 
-2. **Create a release branch from the latest `master`**
+2. **Create a release branch from the latest `main`**
 
    Choose the version following [Semantic Versioning](https://semver.org/).
 
    ```bash
-   git switch master && git pull --ff-only
+   git switch main && git pull --ff-only
    git switch -c release/<version>
    ```
 
@@ -65,14 +65,14 @@ Version bumps go through a pull request from a `release/<version>` branch, which
    ```bash
    git commit -am "Release <version>"
    git push -u origin release/<version>
-   gh pr create --base master --title "Release <version>"
+   gh pr create --base main --title "Release <version>"
    ```
 
 5. **Publish the draft release**
 
    After the PR is merged, CI creates a draft release `<version>`. Ask the user to review and publish
    it in the GitHub web UI (https://github.com/torounit/pppp/releases). Publishing it tags
-   the merge commit on `master` and deploys to WordPress.org.
+   the merge commit on `main` and deploys to WordPress.org.
 
 ## Notes
 
