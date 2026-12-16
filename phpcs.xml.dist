@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<ruleset name="Powerful Posts Per Page">
+	<description>Powerful Posts Per Page coding standards.</description>
+
+	<!-- What to scan -->
+	<file>.</file>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/tests/*</exclude-pattern>
+
+	<!-- How to scan -->
+	<arg value="sp"/>
+	<arg name="parallel" value="8"/>
+	<arg name="extensions" value="php"/>
+
+	<!-- Rules -->
+	<rule ref="WordPress">
+		<!-- Classes are autoloaded from PPPP/Module/Core.php style paths. -->
+		<exclude name="WordPress.Files.FileName"/>
+	</rule>
+
+	<!-- pppp.php holds the autoloader and the main class; PPPP.php would clash with it on case-insensitive filesystems. -->
+	<rule ref="Universal.Files.SeparateFunctionsFromOO">
+		<exclude-pattern>/pppp\.php$</exclude-pattern>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="pppp"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="pppp"/>
+				<element value="default"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- PHP and WordPress version compatibility -->
+	<config name="minimum_supported_wp_version" value="6.8"/>
+	<config name="testVersion" value="7.4-"/>
+
+	<rule ref="PHPCompatibilityWP"/>
+</ruleset>

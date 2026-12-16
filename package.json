@@ -1,32 +1,25 @@
 {
-  "name": "pppp",
-  "version": "1.1.0",
-  "description": "Posts per page for custom post types and taxonomies.",
-  "private": true,
-  "directories": {
-    "test": "tests"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/torounit/pppp.git"
-  },
-  "author": "",
-  "license": "GPL-2.0+",
-  "bugs": {
-    "url": "https://github.com/torounit/pppp/issues"
-  },
-  "homepage": "https://github.com/torounit/pppp#readme",
-  "release-it": {
-    "hooks": {
-      "before:bump": "bash ./bin/create-release.sh pppp ${version}",
-      "after:bump": "bash ./bin/create-zip.sh pppp",
-      "after:release": "bash ./bin/cleanup.sh pppp"
-    },
-    "github": {
-      "release": true
-    },
-    "npm": {
-      "publish": false
-    }
-  }
+	"name": "pppp",
+	"version": "1.1.0",
+	"description": "Posts per page for custom post types and taxonomies.",
+	"author": "Toro_Unit",
+	"license": "GPL-2.0-or-later",
+	"homepage": "https://github.com/torounit/pppp",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/torounit/pppp.git"
+	},
+	"bugs": "https://github.com/torounit/pppp/issues",
+	"packageManager": "pnpm@12.29.0",
+	"devDependencies": {
+		"@wordpress/env": "^12.0.0"
+	},
+	"scripts": {
+		"wp-env": "wp-env",
+		"test:php": "pnpm run test:php:setup && pnpm run test:php:base",
+		"test:php:setup": "wp-env start",
+		"test:php:base": "wp-env run --env-cwd='wp-content/plugins/pppp' wordpress vendor/bin/phpunit",
+		"test:php:multisite": "wp-env run --env-cwd='wp-content/plugins/pppp' wordpress env WP_MULTISITE=1 vendor/bin/phpunit"
+	},
+	"private": true
 }

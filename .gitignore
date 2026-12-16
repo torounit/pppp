@@ -1,9 +1,16 @@
-.svn
+# Dependencies
+/vendor/
+/node_modules/
+
+# OS
 .DS_Store
 Thumbs.db
-wp-cli.local.yml
-node_modules/
-vendor/
-*.sql
-*.tar.gz
+
+# IDE
+.idea/
+
+*.cache
 *.zip
+
+# Local wp-env overrides
+.wp-env.override.json

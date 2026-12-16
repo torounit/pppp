@@ -22,7 +22,5 @@ abstract class PPPP_Module {
 	 *
 	 * @return void
 	 */
-	abstract function add_hook();
-
+	abstract public function add_hook();
 }
-

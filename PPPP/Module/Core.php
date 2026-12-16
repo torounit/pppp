@@ -26,7 +26,7 @@ class PPPP_Module_Core extends PPPP_Module {
 	 * @param WP_Query $query wp_query.
 	 */
 	public function pre_get_posts( WP_Query $query ) {
-		if ( $query->is_main_query() and ! is_admin() ) {
+		if ( $query->is_main_query() && ! is_admin() ) {
 			$posts_per_page = get_option( 'posts_per_page' );
 
 			if ( $query->is_category() ) {

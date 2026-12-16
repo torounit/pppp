@@ -1,5 +1,9 @@
 {
-  "plugins": [ "." ],
-  "port": 58080,
-  "testsPort": 58081
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"plugins": [ "." ],
+	"testsEnvironment": false,
+	"autoPort": true,
+	"config": {
+		"WP_DEBUG": true
+	}
 }

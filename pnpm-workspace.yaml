@@ -1,0 +1,7 @@
+# Dependency install scripts are blocked unless listed here.
+# These all ship prebuilt binaries or only print a postinstall message, so their scripts are not needed.
+allowBuilds:
+    '@parcel/watcher': false
+    core-js: false
+    core-js-pure: false
+    fs-ext-extra-prebuilt: false
