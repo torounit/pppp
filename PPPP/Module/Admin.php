@@ -92,7 +92,7 @@ class PPPP_Module_Admin extends PPPP_Module {
 			$value = get_option( 'posts_per_page' );
 		}
 		?>
-		<input name="<?php echo esc_attr( $field ); ?>" type="number" step="1" min="-1" id="<?php echo esc_attr( $field ); ?>" value="<?php echo esc_attr( $value ); ?>" class="small-text"/> <?php esc_html_e( 'posts' ); ?>
+		<input name="<?php echo esc_attr( $field ); ?>" type="number" step="1" min="-1" id="<?php echo esc_attr( $field ); ?>" value="<?php echo esc_attr( $value ); ?>" class="small-text"/> <?php esc_html_e( 'posts', 'default' ); ?>
 		<?php
 	}
 
@@ -154,5 +154,4 @@ class PPPP_Module_Admin extends PPPP_Module {
 			}
 		}
 	}
-
 }

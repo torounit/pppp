@@ -31,5 +31,4 @@ class PPPP_Module_Option extends PPPP_Module {
 			delete_option( 'posts_per_page_of_tax_' . $taxonomy->name );
 		}
 	}
-
 }

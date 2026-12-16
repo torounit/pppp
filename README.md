@@ -1,26 +1,16 @@
 # Powerful Posts Per Page (PPPP)
-Contributors: Toro_Unit
-Donate link:  https://www.amazon.co.jp/registry/wishlist/COKSXS25MVQV
-Tags: post type,taxonomy,cms,posts per page
-Requires at least: 4.3
-Tested up to: 5.3
-Requires PHP: 5.3
-Stable tag: 1.1.0
-License: GPLv2 or Later
+
+Contributors: Toro_Unit  
+Donate link: https://www.amazon.co.jp/registry/wishlist/COKSXS25MVQV  
+Tags: post type, taxonomy, cms, posts per page  
+Requires at least: 6.8  
+Tested up to: 7.2  
+Stable tag: 1.1.0  
+Requires PHP: 7.4  
+License: GPLv2 or later  
+License URI: https://www.gnu.org/licenses/gpl-2.0.html  
 
 Posts per page for custom post types and taxonomies.
-
-<!-- only:github/ -->
-[![Latest Stable Version](https://poser.pugx.org/torounit/pppp/v/stable)](https://packagist.org/packages/torounit/pppp)
-[![License](https://poser.pugx.org/torounit/pppp/license)](https://packagist.org/packages/torounit/pppp)
-[![Downloads](https://img.shields.io/wordpress/plugin/dt/pppp.svg)](https://wordpress.org/plugins/pppp/)
-[![Tested up](https://img.shields.io/wordpress/v/pppp.svg)](https://wordpress.org/plugins/pppp/)
-[![wp.org rating](https://img.shields.io/wordpress/plugin/r/pppp.svg)](https://wordpress.org/plugins/pppp/)
-[![Build Status](https://travis-ci.org/torounit/pppp.svg)](https://travis-ci.org/torounit/pppp)
-[![Donation](https://img.shields.io/badge/bitcoin-donate-yellow.svg)](https://blockchain.info/ja/address/3HwkojX2pd9wc5kPFdXnDXMTNbgBmPRygX)
-[![Gratipay](https://img.shields.io/gratipay/team/pppp.svg)](https://gratipay.com/Custom-Post-Type-Permalinks/)
-[![](https://ps.w.org/pppp/assets/banner-1544x500.png?rev=1044335)](https://wordpress.org/plugins/pppp/)
-<!-- /only:github -->
 
 ## Description
 
@@ -37,7 +27,7 @@ You can change posts per page by taxonomy or category or tag or custom post type
 * Tag
 
 
-This plugin use `pre_get_posts`.
+This plugin uses `pre_get_posts`, so it works with classic themes and with block themes (Query Loop blocks that inherit the query from the template).
 
 [This Plugin published on GitHub.](https://github.com/torounit/pppp)
 
@@ -62,6 +52,11 @@ That's it. You can access the posts per page setting by going to *Settings -> Re
 
 
 ## Changelog
+
+### Unreleased
+
+* Tested up to WordPress 7.2.
+* Requires WordPress 6.8 and PHP 7.4 or later.
 
 ### 1.1.0
 * Test WordPress 5.3

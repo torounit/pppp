@@ -40,7 +40,7 @@ class PPPP_Util {
 	 */
 	public static function get_post_types() {
 		if ( ! self::$post_types ) {
-			$param = array(
+			$param            = array(
 				'_builtin'           => false,
 				'publicly_queryable' => true,
 				'show_ui'            => true,
@@ -59,7 +59,7 @@ class PPPP_Util {
 	 */
 	public static function get_taxonomies() {
 		if ( ! self::$taxonomies ) {
-			$param = array(
+			$param            = array(
 				'public' => true,
 			);
 			self::$taxonomies = get_taxonomies( $param, 'objects' );
@@ -68,4 +68,3 @@ class PPPP_Util {
 		return self::$taxonomies;
 	}
 }
-

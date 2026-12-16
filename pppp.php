@@ -4,6 +4,8 @@
  * Plugin URI: https://github.com/torounit/pppp
  * Description: You can change posts per page by taxonomy or category or tag or custom post type.
  * Version: 1.1.0
+ * Requires at least: 6.8
+ * Requires PHP: 7.4
  * Author: Toro_Unit
  * Author URI: https://torounit.com
  * License: GPL2 or Later
@@ -11,7 +13,6 @@
  * Domain Path: /language/
  *
  * @package PPPP
- * @version 1.1.0
  */
 
 define( 'PPPP_PLUGIN_FILE', __FILE__ );
@@ -22,7 +23,7 @@ define( 'PPPP_PLUGIN_FILE', __FILE__ );
  * @param string $class_name classname.
  */
 function pppp_class_loader( $class_name ) {
-	$dir       = dirname( __FILE__ );
+	$dir       = __DIR__;
 	$file_name = $dir . '/' . str_replace( '_', '/', $class_name ) . '.php';
 	if ( is_readable( $file_name ) ) {
 		include $file_name;
@@ -79,7 +80,6 @@ class PPPP {
 
 		do_action( 'pppp_init' );
 	}
-
 }
 
 
