@@ -1,3 +1,7 @@
+# Only resolve versions published at least 7 days ago (in minutes). Aikido Safe Chain rejects
+# freshly published packages in CI, so a lockfile with one would fail to install there.
+minimumReleaseAge: 10080
+
 # Dependency install scripts are blocked unless listed here.
 # These all ship prebuilt binaries or only print a postinstall message, so their scripts are not needed.
 allowBuilds:
