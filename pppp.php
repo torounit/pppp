@@ -3,7 +3,7 @@
  * Plugin Name: Powerful Posts Per Page
  * Plugin URI: https://github.com/torounit/pppp
  * Description: You can change posts per page by taxonomy or category or tag or custom post type.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Requires at least: 6.8
  * Requires PHP: 7.4
  * Author: Toro_Unit

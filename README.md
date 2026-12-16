@@ -5,7 +5,7 @@ Donate link: https://www.amazon.co.jp/registry/wishlist/COKSXS25MVQV
 Tags: post type, taxonomy, cms, posts per page  
 Requires at least: 6.8  
 Tested up to: 7.2  
-Stable tag: 1.1.0  
+Stable tag: 1.2.0  
 Requires PHP: 7.4  
 License: GPLv2 or later  
 License URI: https://www.gnu.org/licenses/gpl-2.0.html  
@@ -53,7 +53,7 @@ That's it. You can access the posts per page setting by going to *Settings -> Re
 
 ## Changelog
 
-### Unreleased
+### 1.2.0
 
 * Tested up to WordPress 7.2.
 * Requires WordPress 6.8 and PHP 7.4 or later.
